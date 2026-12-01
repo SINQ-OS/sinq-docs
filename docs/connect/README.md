@@ -1,70 +1,107 @@
 # SINQ Connect
 
-Documentação técnica oficial do módulo SINQ Connect.
-
-## Visão geral
-
 O SINQ Connect é a camada de comunicação e conectividade de dispositivos do ecossistema SINQ.
 
-Sua responsabilidade é estabelecer e gerenciar comunicação entre o computador e dispositivos conectados, incluindo futuramente smartphones, tablets e outros clientes.
+## Responsabilidades
 
-O SINQ Core continua sendo a autoridade central para identidade, confiança, autenticação, permissões e políticas do ecossistema.
+- gerenciamento de conexões
+- comunicação com dispositivos
+- transportes
+- descoberta
+- sessões
+- heartbeat
+- reconexão
+- integração com SINQ Core
 
-## Repositório
+## Serviços
 
-`SINQ-OS/sinq-connect`
+SINQ Core:
 
-## Estado atual
+http://127.0.0.1:5070
 
-- Versão estável: `v0.2.0`
-- Fase concluída: Core Integration
-- Próxima fase: Connection Management
-- Plataforma inicial: Windows
-- Runtime: .NET 10
-- API SINQ Connect: `http://127.0.0.1:5071`
-- API SINQ Core: `http://127.0.0.1:5070`
-- SINQ Core mínimo: `v1.0.0`
+SINQ Connect:
 
-## Implementado
+http://127.0.0.1:5071
 
-### v0.1.0 — Foundation
+O SINQ Core continua sendo a autoridade central para identidade, confiança, autenticação e permissões.
 
-- arquitetura inicial
-- contratos
-- abstrações de transporte
-- ConnectionManager inicial
-- API local
+## Versões
+
+### v0.1.0 - Foundation
+
+Status: Concluída.
+
+Principais entregas:
+
+- estrutura .NET 10
+- Domain
+- Contracts
+- Application
+- Infrastructure
+- Transports
+- API
 - testes
 - CI
+- manifest
 
-### v0.2.0 — Core Integration
+Documento:
 
-- CoreClient
+v0.1.0.md
+
+### v0.2.0 - Core Integration
+
+Status: Concluída.
+
+Principais entregas:
+
 - ICoreClient
-- Core health monitoring
-- Core version discovery
-- tratamento de indisponibilidade do Core
-- configuração do endpoint do Core
-- suporte opcional a access token
-- endpoints locais de integração
-- testes automatizados da integração
+- integração REST com SINQ Core
+- health monitoring
+- version discovery
+- tolerância à indisponibilidade do Core
+- testes automatizados
 
-## Documentação
+Documento:
 
-- [Arquitetura](arquitetura.md)
-- [Testes](testes.md)
-- [v0.1.0 — Foundation](v0.1.0.md)
-- [v0.2.0 — Core Integration](v0.2.0.md)
+v0.2.0.md
 
-## Roadmap
+### v0.3.0 - Connection Management
 
-- v0.1.0 — Foundation — concluída
-- v0.2.0 — Core Integration — concluída
-- v0.3.0 — Connection Management
-- v0.4.0 — USB & ADB
-- v0.5.0 — Device Discovery
-- v0.6.0 — Secure Wi-Fi
-- v0.7.0 — Automatic Reconnection
-- v0.8.0 — Session Management
-- v0.9.0 — Performance & Stability
-- v1.0.0 — Stable Release
+Status: Concluída e publicada.
+
+Principais entregas:
+
+- ConnectionManager
+- registro de conexões
+- máquina de estados
+- validação de transições
+- latência
+- métricas
+- API REST
+- regras de remoção
+- 32 testes automatizados aprovados
+
+Documento:
+
+v0.3.0.md
+
+### v0.4.0 - USB & ADB
+
+Status: Próxima versão.
+
+Planejado:
+
+- Android detection
+- ADB
+- UsbTransport
+- comunicação real com dispositivo
+- primeiro preview Android
+- primeiro APK de teste
+
+## Documentos
+
+- arquitetura.md
+- testes.md
+- v0.1.0.md
+- v0.2.0.md
+- v0.3.0.md

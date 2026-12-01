@@ -1,99 +1,121 @@
-# Testes — SINQ Connect
+# Testes - SINQ Connect
 
 ## Estratégia
 
-O SINQ Connect utiliza testes unitários e testes de integração.
+O SINQ Connect possui:
 
-A suíte é executada em .NET 10 e também faz parte do fluxo de CI do repositório.
+- testes unitários
+- testes de integração
+- validações manuais
 
-## v0.1.0 — Foundation
+## v0.1.0
 
-Resultado:
+A fundação validou:
 
-- Testes unitários: 2
-- Testes de integração: 4
-- Total: 6
-- Aprovados: 6
-- Falhas: 0
+- estrutura inicial
+- ConnectionManager inicial
+- endpoints básicos
 
-A Foundation validou o ConnectionManager inicial e os endpoints básicos da API.
+Total:
 
-## v0.2.0 — Core Integration
+6 testes automatizados.
 
-A suíte foi expandida para validar a integração com o SINQ Core.
+## v0.2.0
 
-### Testes unitários
-
-Projeto:
-
-`SINQ.Connect.UnitTests`
-
-Além dos testes existentes, foram adicionados testes para `CoreClient`.
-
-Cenários validados:
+A integração com SINQ Core adicionou testes para:
 
 - Core saudável
-- resposta HTTP de indisponibilidade
-- falha de conexão
-- leitura válida da versão do Core
-- falha ao consultar a versão
+- Core indisponível
+- falha HTTP
+- version discovery
+- endpoints Core
 
-Resultado da suíte unitária:
+Total:
 
-- Total: 7
-- Aprovados: 7
-- Falhas: 0
+14 testes automatizados.
 
-### Testes de integração
+Também foram validados manualmente:
 
-Projeto:
+- Core ON
+- Core OFF
+- recuperação do Core sem reiniciar Connect
 
-`SINQ.Connect.IntegrationTests`
+## v0.3.0
 
-Endpoints básicos:
+A camada Connection Management expandiu a suíte.
 
-- `/health`
-- `/api/v1/version`
-- `/api/v1/status`
-- `/api/v1/connections`
+Resultado final:
 
-Integração com Core:
+- total: 32
+- aprovados: 32
+- falhas: 0
+- ignorados: 0
 
-- `/api/v1/core/health`
-- `/api/v1/core/version`
-- `/api/v1/core`
+## Unit Tests
 
-Os testes da API utilizam um `FakeCoreClient` para validar o comportamento da integração de forma isolada e determinística.
+ConnectionManager valida:
 
-Resultado da suíte de integração:
+- coleção vazia
+- registro
+- lifecycle válido
+- transição inválida
+- estado Faulted
+- remoção desconectada
+- bloqueio de remoção ativa
+- atualização de latência
+- métricas
 
-- Total: 7
-- Aprovados: 7
-- Falhas: 0
+Os testes do CoreClient da v0.2.0 permanecem ativos.
 
-## Resultado da v0.2.0
+## Integration Tests
 
-- Total: 14
-- Aprovados: 14
-- Falhas: 0
-- Ignorados: 0
+A API valida:
 
-## Validação manual
+- criação
+- consulta
+- conexão inexistente
+- transporte inválido
+- lifecycle
+- conflito de estado
+- atualização de latência
+- latência negativa
+- remoção ativa
+- remoção desconectada
+- métricas
 
-A integração também foi validada com o SINQ Core v1.0.0 real.
+Os endpoints existentes de health, version, status e Core continuam cobertos.
 
-Cenários:
+## Testes manuais v0.3.0
 
-1. Core online → detectado pelo Connect.
-2. Core offline → Connect continua operacional.
-3. Core reiniciado → detectado novamente por uma nova consulta sem reiniciar o Connect.
+Foram validados:
 
-## CI
+1. criação de Android Test
+2. consulta pelo ID
+3. Disconnected -> Connecting
+4. Connecting -> Connected
+5. atualização de latência para 11.8 ms
+6. métricas
+7. bloqueio de DELETE enquanto conectado
+8. Connected -> Disconnected
+9. remoção
+10. transporte inválido retornando HTTP 400
+11. ID inexistente retornando HTTP 404
+12. transição inválida retornando HTTP 409
 
-O repositório utiliza GitHub Actions para:
+Após a limpeza:
 
-1. checkout
-2. configuração do .NET 10
-3. restore
-4. build Release
-5. execução dos testes
+- conexões: 0
+- métricas: 0
+
+## Próxima etapa
+
+Na v0.4.0 os testes passam a incluir:
+
+- ADB disponível
+- Android detectado
+- USB connect
+- USB disconnect
+- remoção física do dispositivo
+- falha ADB
+- primeiro APK Android
+- comunicação PC <-> Android
