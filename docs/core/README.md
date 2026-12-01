@@ -13,4 +13,4 @@
 | [v0.7.0](v0.7.0.md) | Dispositivos | Publicado | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v0.7.0) |
 | [v0.8.0](v0.8.0.md) | Integração Connect | Publicado | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v0.8.0) |
 | [v0.9.0](v0.9.0.md) | Desempenho e estabilidade | Publicado | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v0.9.0) |
-| [v1.0.0](v1.0.0.md) | Base local consolidada | Aguardando validação | [Repositório](https://github.com/SINQ-OS/sinq-core) |
+| [v1.0.0](v1.0.0.md) | Base local consolidada | Publicado | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v1.0.0) |
