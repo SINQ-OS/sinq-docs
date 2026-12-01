@@ -34,4 +34,4 @@ Em outro terminal, `Invoke-RestMethod http://127.0.0.1:5070/health` verifica a d
 
 ## Atualizações
 
-Faça git pull, backup, branch de trabalho, aplique o patch, compile, teste e revise git diff antes do commit. Publique a tag somente após CI e validação manual. A v1.0.0 ainda não foi validada.
+Faça git pull, backup, branch de trabalho, aplique o patch, compile, teste e revise git diff antes do commit. Publique a tag somente após CI e validação manual. A v1.0.0 foi validada e publicada. Consulte a [release oficial](https://github.com/SINQ-OS/sinq-core/releases/tag/v1.0.0).

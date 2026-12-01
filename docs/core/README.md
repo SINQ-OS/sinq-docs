@@ -14,3 +14,14 @@
 | [v0.8.0](v0.8.0.md) | Integração Connect | Publicado | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v0.8.0) |
 | [v0.9.0](v0.9.0.md) | Desempenho e estabilidade | Publicado | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v0.9.0) |
 | [v1.0.0](v1.0.0.md) | Base local consolidada | Publicado | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v1.0.0) |
+
+## Guias complementares
+
+- [Configuração do Core](configuracao.md)
+- [Referência REST v1](api.md)
+- [Segurança local](seguranca.md)
+- [Persistência SQLite](banco-de-dados.md)
+- [WebSocket e eventos](websocket.md)
+- [Testes e integração contínua](testes.md)
+- [Manutenção e publicação](manutencao.md)
+- [Glossário](glossario.md)
