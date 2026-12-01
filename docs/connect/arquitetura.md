@@ -1,4 +1,4 @@
-﻿# Arquitetura — SINQ Connect
+# Arquitetura — SINQ Connect
 
 ## Objetivo
 
@@ -8,7 +8,7 @@ O Connect não substitui o SINQ Core.
 
 O Core permanece responsável por identidade, confiança, autenticação, permissões e decisões centrais.
 
-## Arquitetura v0.1.0
+## Estrutura da solução
 
 A solução utiliza .NET 10 e está organizada em oito projetos:
 
@@ -23,24 +23,36 @@ A solução utiliza .NET 10 e está organizada em oito projetos:
 
 ## Solution
 
-O SDK .NET 10 utilizado pelo projeto gerou a solução no formato moderno:
+O projeto utiliza o formato moderno de solução do .NET:
 
 `SINQ.Connect.slnx`
 
-Portanto, a implementação real utiliza `.slnx` em vez do `.sln` previsto originalmente.
+## Serviços locais
 
-## API local
+SINQ Core:
 
-O serviço utiliza:
+`http://127.0.0.1:5070`
+
+SINQ Connect:
 
 `http://127.0.0.1:5071`
 
-Endpoints disponíveis na v0.1.0:
+Ambos permanecem restritos ao localhost.
+
+## API do Connect
+
+Endpoints básicos:
 
 - `GET /health`
 - `GET /api/v1/version`
 - `GET /api/v1/status`
 - `GET /api/v1/connections`
+
+Endpoints de integração com o Core introduzidos na v0.2.0:
+
+- `GET /api/v1/core`
+- `GET /api/v1/core/health`
+- `GET /api/v1/core/version`
 
 ## Connection Manager
 
@@ -48,32 +60,66 @@ A abstração `IConnectionManager` representa o gerenciamento de conexões.
 
 A implementação inicial `ConnectionManager` fornece consulta das conexões conhecidas e contagem das conexões ativas.
 
-Na v0.1.0 nenhuma conexão física é estabelecida ainda.
+O gerenciamento completo do ciclo de vida das conexões será desenvolvido na v0.3.0.
+
+## Integração com SINQ Core
+
+A integração efetiva com o SINQ Core foi introduzida na v0.2.0.
+
+A camada Application define:
+
+- `ICoreClient`
+- `CoreHealthSnapshot`
+- `CoreVersionSnapshot`
+
+A camada Infrastructure implementa:
+
+- `CoreClient`
+- `CoreClientOptions`
+
+A camada Contracts expõe:
+
+- `CoreHealthResponse`
+- `CoreVersionResponse`
+
+Fluxo:
+
+`SINQ.Connect.Api`
+
+→ `ICoreClient`
+
+→ `CoreClient`
+
+→ `SINQ Core REST API`
+
+## Isolamento de falhas
+
+SINQ Core e SINQ Connect são processos independentes.
+
+Uma indisponibilidade temporária do Core não deve encerrar o Connect.
+
+O Connect informa o estado do Core e continua disponibilizando sua própria API.
+
+Quando o Core volta a ficar disponível, novas consultas conseguem detectar sua recuperação sem reiniciar o Connect.
 
 ## Transportes
 
-A interface `IConnectionTransport` estabelece a abstração inicial para os transportes.
+A interface `IConnectionTransport` estabelece a abstração para transportes.
 
-Transportes concretos serão implementados nas próximas versões.
-
-Transportes planejados:
+Transportes concretos planejados:
 
 - USB / ADB
 - Wi-Fi
 - WebSocket
 
-## Integração com SINQ Core
-
-A integração efetiva com o SINQ Core será iniciada na v0.2.0.
-
-Endereço local planejado do Core:
-
-`http://127.0.0.1:5070`
-
-O Core não deve ser exposto diretamente à LAN para permitir comunicação com dispositivos.
+A primeira implementação física está planejada para a v0.4.0 com USB / ADB.
 
 ## Segurança
 
-Na v0.1.0 o SINQ Connect permanece restrito ao localhost.
+SINQ Core continua sendo a autoridade central de segurança.
 
-As futuras conexões de rede deverão utilizar autenticação, confiança de dispositivo, autorização e criptografia antes de qualquer exposição à rede local.
+O Connect não cria um sistema independente de identidade ou autorização.
+
+O Core não deve ser exposto diretamente à LAN.
+
+As futuras conexões de rede deverão utilizar confiança de dispositivo, autenticação, autorização e criptografia antes da exposição à rede local.

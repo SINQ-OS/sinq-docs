@@ -1,44 +1,92 @@
-﻿# Testes — SINQ Connect
+# Testes — SINQ Connect
 
-## v0.1.0
+## Estratégia
 
-A Foundation possui testes unitários e testes de integração.
+O SINQ Connect utiliza testes unitários e testes de integração.
 
-## Testes unitários
+A suíte é executada em .NET 10 e também faz parte do fluxo de CI do repositório.
+
+## v0.1.0 — Foundation
+
+Resultado:
+
+- Testes unitários: 2
+- Testes de integração: 4
+- Total: 6
+- Aprovados: 6
+- Falhas: 0
+
+A Foundation validou o ConnectionManager inicial e os endpoints básicos da API.
+
+## v0.2.0 — Core Integration
+
+A suíte foi expandida para validar a integração com o SINQ Core.
+
+### Testes unitários
 
 Projeto:
 
 `SINQ.Connect.UnitTests`
 
-Cobertura inicial:
+Além dos testes existentes, foram adicionados testes para `CoreClient`.
 
-- inicialização do ConnectionManager
-- coleção inicial de conexões
-- contagem inicial de conexões ativas
+Cenários validados:
 
-Total: 2 testes.
+- Core saudável
+- resposta HTTP de indisponibilidade
+- falha de conexão
+- leitura válida da versão do Core
+- falha ao consultar a versão
 
-## Testes de integração
+Resultado da suíte unitária:
+
+- Total: 7
+- Aprovados: 7
+- Falhas: 0
+
+### Testes de integração
 
 Projeto:
 
 `SINQ.Connect.IntegrationTests`
 
-Endpoints validados:
+Endpoints básicos:
 
 - `/health`
 - `/api/v1/version`
 - `/api/v1/status`
 - `/api/v1/connections`
 
-Total: 4 testes.
+Integração com Core:
 
-## Resultado da v0.1.0
+- `/api/v1/core/health`
+- `/api/v1/core/version`
+- `/api/v1/core`
 
-- Total: 6
-- Aprovados: 6
+Os testes da API utilizam um `FakeCoreClient` para validar o comportamento da integração de forma isolada e determinística.
+
+Resultado da suíte de integração:
+
+- Total: 7
+- Aprovados: 7
+- Falhas: 0
+
+## Resultado da v0.2.0
+
+- Total: 14
+- Aprovados: 14
 - Falhas: 0
 - Ignorados: 0
+
+## Validação manual
+
+A integração também foi validada com o SINQ Core v1.0.0 real.
+
+Cenários:
+
+1. Core online → detectado pelo Connect.
+2. Core offline → Connect continua operacional.
+3. Core reiniciado → detectado novamente por uma nova consulta sem reiniciar o Connect.
 
 ## CI
 
