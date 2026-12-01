@@ -13,4 +13,4 @@
 | v0.7.0 | [Guia](https://github.com/SINQ-OS/sinq-docs/blob/main/docs/core/v0.7.0.md) | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v0.7.0) |
 | v0.8.0 | [Guia](https://github.com/SINQ-OS/sinq-docs/blob/main/docs/core/v0.8.0.md) | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v0.8.0) |
 | v0.9.0 | [Guia](https://github.com/SINQ-OS/sinq-docs/blob/main/docs/core/v0.9.0.md) | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v0.9.0) |
-| v1.0.0 | [Guia](https://github.com/SINQ-OS/sinq-docs/blob/main/docs/core/v1.0.0.md) | Aguardando publicação |
+| v1.0.0 | [Guia](https://github.com/SINQ-OS/sinq-docs/blob/main/docs/core/v1.0.0.md) | [Tag](https://github.com/SINQ-OS/sinq-core/tree/v1.0.0) |
