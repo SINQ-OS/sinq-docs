@@ -159,3 +159,56 @@ O Connect gerencia comunicacao, transporte e conexoes.
 O acesso Android nesta fase utiliza ADB Reverse.
 
 Proxima evolucao: v0.5.0 - Device Discovery.
+
+## Arquitetura v0.5.0 - Device Discovery
+
+A v0.5.0 adiciona a camada de descoberta normalizada de dispositivos ao SINQ Connect.
+
+Fluxo de descoberta:
+
+Android
+-> USB/ADB
+-> AdbService
+-> DeviceDiscoveryService
+-> API REST
+
+Endpoint:
+
+- GET /api/v1/discovery/devices
+
+O DeviceDiscoveryService transforma dispositivos visiveis pelo ADB em uma representacao normalizada contendo:
+
+- DeviceId;
+- Name;
+- Model;
+- Product;
+- Transport;
+- Available;
+- Authorized;
+- ConnectionId;
+- LastSeenAt.
+
+Nesta fase, o serial ADB funciona como identidade estavel do dispositivo.
+
+Quando existe uma conexao USB cujo DeviceId corresponde ao serial ADB, o Device Discovery associa o ConnectionId existente ao dispositivo descoberto.
+
+A descoberta permanece observacional.
+
+Ela nao registra conexoes, nao altera estados do ConnectionManager e nao substitui o UsbDeviceSyncService.
+
+O SINQ Core continua sendo a autoridade para identidade, confianca, autenticacao e permissoes.
+
+Na v0.5.0, Core e Connect continuam restritos a localhost.
+
+Fluxo completo atual:
+
+Android
+-> USB/ADB
+-> SINQ Connect
+-> ConnectionManager / DeviceDiscoveryService
+-> CoreClient
+-> SINQ Core
+
+A identidade estavel fornecida pelo Device Discovery prepara a integracao com consumidores como o SINQ Deck.
+
+Proxima evolucao do Connect: v0.6.0 - Secure Wi-Fi.

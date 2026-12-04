@@ -87,16 +87,42 @@ v0.3.0.md
 
 ### v0.4.0 - USB & ADB
 
-Status: Próxima versão.
+Status: Concluida e publicada.
 
-Planejado:
+Principais entregas:
 
-- Android detection
-- ADB
+- integracao ADB
+- deteccao de dispositivos Android
+- sincronizacao USB
 - UsbTransport
-- comunicação real com dispositivo
-- primeiro preview Android
-- primeiro APK de teste
+- diagnostico USB
+- ADB Reverse Tunnel
+- validacao fisica com SINQ Mobile
+- 65 testes automatizados aprovados
+
+Documento:
+
+v0.4.0.md
+
+### v0.5.0 - Device Discovery
+
+Status: Concluida e publicada.
+
+Principais entregas:
+
+- DeviceDiscoveryService
+- descoberta Android via ADB
+- identidade estavel pelo serial
+- modelo normalizado de dispositivos
+- disponibilidade e autorizacao
+- correlacao com conexoes USB
+- API REST de descoberta
+- validacao com Android fisico
+- 73 testes automatizados aprovados
+
+Documento:
+
+v0.5.0.md
 
 ## Documentos
 
@@ -105,14 +131,5 @@ Planejado:
 - v0.1.0.md
 - v0.2.0.md
 - v0.3.0.md
-### v0.4.0 - USB & ADB
-
-- ADB integration
-- Android device detection
-- USB device synchronization
-- USB transport and diagnostics
-- ADB Reverse Tunnel
-- Physical validation with SINQ Mobile
-- 65 automated tests
-
-Documentacao: [v0.4.0](v0.4.0.md)
+- v0.4.0.md
+- v0.5.0.md

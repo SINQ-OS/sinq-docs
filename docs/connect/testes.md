@@ -131,3 +131,48 @@ A suite da v0.4.0 foi expandida para validar USB e ADB.
 Tambem foram realizados testes com Android fisico.
 Foram validados USB, ADB, desconexao, reconexao e ADB Reverse.
 O SINQ Mobile confirmou a comunicacao com SINQ Connect e SINQ Core.
+
+## v0.5.0 - Device Discovery
+
+A suite da v0.5.0 foi expandida para validar a descoberta normalizada de dispositivos.
+
+Foram adicionados testes unitarios para:
+
+- dispositivo ADB autorizado;
+- dispositivo ADB nao autorizado;
+- correlacao com conexao USB pelo serial;
+- bloqueio de correlacao com transporte nao USB;
+- fallback de nome para Device;
+- fallback final de nome para serial.
+
+Foram adicionados testes de integracao para:
+
+- GET /api/v1/discovery/devices com dispositivo autorizado;
+- GET /api/v1/discovery/devices sem dispositivos disponiveis.
+
+Resultado final:
+
+- total: 73;
+- aprovados: 73;
+- falhas: 0;
+- ignorados: 0.
+
+## Validacao fisica v0.5.0
+
+O Device Discovery foi validado com um dispositivo Android fisico conectado por USB.
+
+Foram confirmados:
+
+- DeviceId baseado no serial ADB;
+- Name e Model;
+- Product;
+- Transport = Usb;
+- Available = true;
+- Authorized = true;
+- descoberta antes da sincronizacao USB;
+- correlacao com ConnectionId apos a sincronizacao USB;
+- preservacao do comportamento observacional da descoberta.
+
+A validacao fisica foi aprovada.
+
+A CI da feature e a CI da branch `main` tambem foram aprovadas.
