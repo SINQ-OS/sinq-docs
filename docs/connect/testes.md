@@ -119,3 +119,15 @@ Na v0.4.0 os testes passam a incluir:
 - falha ADB
 - primeiro APK Android
 - comunicação PC <-> Android
+## v0.4.0 - USB & ADB
+
+A suite da v0.4.0 foi expandida para validar USB e ADB.
+
+- Testes unitarios: 38
+- Testes de integracao: 27
+- Total: 65
+- Falhas: 0
+
+Tambem foram realizados testes com Android fisico.
+Foram validados USB, ADB, desconexao, reconexao e ADB Reverse.
+O SINQ Mobile confirmou a comunicacao com SINQ Connect e SINQ Core.

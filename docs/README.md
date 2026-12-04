@@ -34,3 +34,5 @@ Próxima etapa:
 ## Outros módulos
 
 Outros módulos serão adicionados ao índice conforme forem implementados e publicados.
+
+- [SINQ Connect v0.4.0 - USB & ADB](connect/v0.4.0.md)

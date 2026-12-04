@@ -146,3 +146,16 @@ v0.8 - Sessions
 v0.9 - Stability
 
 v1.0 - Stable
+## Arquitetura v0.4.0 - USB & ADB
+
+A v0.4.0 adiciona o primeiro transporte fisico do SINQ Connect.
+
+Fluxo principal:
+
+Android -> USB/ADB -> SINQ Connect -> SINQ Core
+
+O Core continua sendo a autoridade do sistema.
+O Connect gerencia comunicacao, transporte e conexoes.
+O acesso Android nesta fase utiliza ADB Reverse.
+
+Proxima evolucao: v0.5.0 - Device Discovery.
